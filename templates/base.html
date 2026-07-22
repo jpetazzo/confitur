@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confitur — {{ date }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="brand" href="{{ url_for('board', date=date) }}">Confitur</a>
+    <a href="{{ url_for('musicians', date=date) }}">Musicians</a>
+    {% for d in all_dates() %}
+    <a class="session{{ ' here' if d == date }}" href="{{ url_for('board', date=d) }}">{{ d }}</a>
+    {%- endfor %}
+    {#- No session file for today yet: offer one rather than opening it unasked, so a jam
+        running past midnight keeps last night's board until the MC says otherwise. The
+        file itself appears on the first edit. #}
+    {% if today() not in all_dates() %}
+    <a class="session new{{ ' here' if date == today() }}"
+       href="{{ url_for('board', date=today()) }}">+{{ today() }}</a>
+    {%- endif %}
+  </nav>
+</header>
+
+<main>{% block content %}{% endblock %}</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

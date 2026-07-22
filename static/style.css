@@ -1,0 +1,230 @@
+:root {
+  --bg: #fbfaf7;
+  --fg: #1c1b19;
+  --dim: #8a8781;
+  --line: #ddd9d2;
+  /* Ready and playing are the trans flag's blue and pink: #5bcefa and #f5a9b8,
+     tinted for a background and darkened for the ✓ and the row rule, which have to
+     stay legible against --bg rather than just recognisable. */
+  --ready: #e6f5fd;
+  --ready-line: #16688f;
+  --playing: #fdeaf0;
+  --playing-line: #a84762;
+  --unsaved: #fff5cc;
+  --warn: #c0392b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16151a;
+    --fg: #eceaf0;
+    --dim: #7e7b86;
+    --line: #34323c;
+    /* On a dark board the flag colours are already high contrast, so they are used
+       straight rather than darkened. */
+    --ready: #13303c;
+    --ready-line: #5bcefa;
+    --playing: #3a2029;
+    --playing-line: #f5a9b8;
+    --unsaved: #4a3f14;
+    --warn: #ff7a6b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+  max-width: 100rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: .5rem;
+  margin-bottom: 1.25rem;
+}
+
+nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem 1rem; }
+nav a + a { border-left: 1px solid var(--line); padding-left: 1rem; }
+a { color: inherit; }
+
+.brand { font-weight: 600; letter-spacing: -.01em; }
+.session { color: var(--dim); }
+.session.here { color: var(--fg); font-weight: 600; }
+
+.hint { color: var(--dim); font-size: .88rem; }
+
+/* --- tables --- */
+
+/* No `width: 100%`: the columns are as wide as their contents need and no wider.
+   Stretching the board across the window put an inch of nothing between
+   instruments, which is exactly the space the names are competing for. */
+table { border-collapse: collapse; }
+
+th {
+  text-align: left;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--dim);
+  font-weight: 600;
+  padding: .3rem .45rem;
+  /* Sticky to the top of the viewport as the board scrolls; the nav scrolls away
+     above it. The rule is an inset shadow, not a border: with border-collapse the
+     cell's own borders are painted by the table and stay behind while the th sticks. */
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  box-shadow: inset 0 -1px var(--line);
+}
+
+td {
+  padding: .1rem .3rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+/* The min-widths keep a column from collapsing when it happens to be empty,
+   so cells don't move under the cursor as the board fills up. Just wide
+   enough for a name — not a comfortable margin. */
+.board td.title { font-weight: 600; min-width: 9rem; }
+.board td.slot { min-width: 5rem; }
+.board .mark { color: var(--ready-line); font-weight: bold; text-align: center; }
+
+tr.ready { background: var(--ready); }
+tr.ready td { border-bottom-color: var(--ready-line); }
+tr.played { color: var(--dim); }
+tr.playing { background: var(--playing); }
+tr.playing td { border-bottom-color: var(--playing-line); }
+tr.playing .title { font-weight: 800; }
+
+.count { text-align: right; font-variant-numeric: tabular-nums; width: 6rem; }
+.plays { color: var(--dim); font-size: .85rem; }
+
+/* Played songs stay in the list, just visibly out of play.
+
+   Dim the row's own contents, never the `td`: the suggestion list is appended inside
+   the cell, and opacity on an ancestor is the one thing it cannot paint its way out
+   of — its own opaque background and z-index are both powerless against it. The same
+   goes for `.edit`, which is left at full strength on purpose, because a visible
+   input means unsaved and a half-faded one says that less clearly. */
+tr.played .view,
+tr.played .move,
+tr.played .mark,
+tr.played .actions { opacity: .55; }
+
+/* --- editable cells --- */
+
+.cell { display: block; margin: 0; position: relative; }
+
+/* --- suggestions (app.js draws these; see the note there) --- */
+
+.suggest {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  min-width: 100%;
+  max-height: 15rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+  white-space: nowrap;
+}
+.suggest li { padding: .12rem .45rem; cursor: pointer; }
+.suggest li:hover, .suggest li.on { background: rgba(128, 128, 128, .25); }
+
+/* The valueless item is the rule between this instrument's players and the rest. */
+.suggest li:not([data-value]) {
+  border-top: 1px solid var(--line);
+  padding: 0;
+  cursor: default;
+}
+.suggest li:not([data-value]):hover { background: none; }
+
+.view {
+  /* display is governed by the JS/no-JS toggle below. */
+  padding: .12rem .25rem;
+  border-radius: 3px;
+  cursor: text;
+  min-width: 1.5rem;
+}
+.view:hover { background: rgba(128, 128, 128, .18); }
+.view.empty, .view.placeholder { color: var(--dim); }
+.view.unknown, .view.badkey { color: var(--warn); text-decoration: underline dotted; }
+
+.edit {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  padding: .12rem .25rem;
+  border: 1px solid var(--warn);
+  border-radius: 3px;
+  background: var(--unsaved);   /* visible input == unsaved */
+}
+
+/* Without JS, only the inputs show and everything still works.
+   With JS, the text shows until you click it. */
+.view { display: none; }
+.js .view { display: inline-block; }
+.js .edit { display: none; }
+.js .cell.editing .view { display: none; }
+.js .cell.editing .edit { display: inline-block; }
+
+/* --- buttons --- */
+
+.actions { white-space: nowrap; }
+.actions form { display: inline; }
+
+/* Reorder, in the left margin: the two arrows stacked, so they cost one
+   narrow column instead of two buttons' worth of the row's width. */
+.board td.move { padding: .1rem .15rem; }
+.move form { display: block; }
+.move button {
+  display: block;
+  font-size: .6rem;
+  line-height: 1.1;
+  padding: 0 .25rem;
+  margin: 0;
+  color: var(--dim);
+}
+
+button {
+  font: inherit;
+  font-size: .8rem;
+  padding: .1rem .45rem;
+  margin-right: .15rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--dim); background: rgba(128, 128, 128, .15); }
+
+.add-song td { padding-top: .6rem; }
+.add-song input {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed var(--line);
+  padding: .2rem;
+  width: 22rem;
+  cursor: text;
+}
+.add-song input::placeholder { color: var(--dim); }
+

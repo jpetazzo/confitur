@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{# One editable cell: a form around a single input, so ENTER saves it natively.
+   `id` is what the server points at to open the next cell after a save;
+   `next` is the same id one step along, for TAB to skip to without a round trip. #}
+{% macro cell(action, value, id, cls='', list_id='', empty='+', next='') -%}
+<form method="post" action="{{ action }}" class="cell" id="{{ id }}"
+      {%- if next %} data-next="{{ next }}"{% endif %}>
+  <span class="view {{ cls }}{{ ' empty' if not value }}">{{ value or empty }}</span>
+  <input class="edit" name="value" value="{{ value or '' }}" autocomplete="off"
+         {%- if list_id %} list="{{ list_id }}"{% endif %}>
+</form>
+{%- endmacro %}
+
+{# One instrument's names, plus a trailing blank cell that acts as the "+". #}
+{% macro slot_cell(song, i, instrument, date, known) -%}
+{%- set after = next_cell(song, i, instrument) or '' %}
+<td class="slot">
+  {%- for name in song.slots[instrument] %}
+  {{ cell(url_for('set_slot', date=date, i=i, instrument=instrument, j=loop.index0), name,
+          'c-%d-%s-%d' % (i, instrument, loop.index0),
+          'placeholder' if is_placeholder(name)
+          else ('unknown' if norm(name) not in known else 'name'),
+          'list-' + instrument, '+', after) }}
+  {%- endfor %}
+  {%- set blank = song.slots[instrument]|length %}
+  {{ cell(url_for('set_slot', date=date, i=i, instrument=instrument, j=blank), '',
+          'c-%d-%s-%d' % (i, instrument, blank), 'add', 'list-' + instrument, '+', after) }}
+</td>
+{%- endmacro %}
+
+{% macro song_row(song, i, date, known, ln) -%}
+<tr class="{{ song.status }}{{ ' ready' if is_ready(song) and song.status == 'open' }}">
+  <td class="move">
+    <form method="post" action="{{ url_for('move', date=date, i=i, direction='up') }}"><button title="Move up">▲</button></form>
+    <form method="post" action="{{ url_for('move', date=date, i=i, direction='down') }}"><button title="Move down">▼</button></form>
+  </td>
+  <td class="title">
+    {{ cell(url_for('set_field', date=date, i=i, field='title'), song.title,
+            'c-%d-title' % i, '', '', '—', next_cell(song, i, 'title')) }}
+  </td>
+  <td>
+    {{ cell(url_for('set_field', date=date, i=i, field='artist'), song.artist,
+            'c-%d-artist' % i, '', '', '—', next_cell(song, i, 'artist')) }}
+  </td>
+  <td>
+    {{ cell(url_for('set_field', date=date, i=i, field='key'), song.key,
+            'c-%d-key' % i, '' if key_ok(song.key) else 'badkey', '', '—',
+            next_cell(song, i, 'key')) }}
+  </td>
+  {%- for instrument in instruments %}
+  {{ slot_cell(song, i, instrument, date, known) }}
+  {%- endfor %}
+  <td class="mark">{{ '✓' if is_ready(song) and song.status == 'open' }}</td>
+  {#- One button per row: which one it is falls out of the song's status and where it
+      sits relative to the line. See PLAN.md §4. #}
+  {%- set what = action(song, i, ln) %}
+  <td class="actions">
+    <form method="post" action="{{ url_for('act', date=date, i=i) }}"><button class="{{ what }}">{{ what }}</button></form>
+  </td>
+</tr>
+{%- endmacro %}
+
+{% block content %}
+
+{#- Every musician is offered in every column, with that instrument's own players
+    first and the rest after them, tagged with what they usually play.
+
+    The instrument goes in a data attribute rather than the option's label, because a
+    datalist matches what you type against the label too: labelling Jimi "guitar" made
+    him a hit for every "a" typed. app.js reads these and draws its own list, which
+    matches names only and rules off the two groups. Without JS the datalist itself is
+    the fallback — no grouping, but the same names and the same name-only matching.
+
+    The two counts are there for the same reason: they belong in the label app.js
+    draws, never in the value that gets matched and saved. #}
+{% for instrument in instruments %}{% set own, others = suggest[instrument] %}
+{%- macro tally(name) %}data-today="{{ today_counts[norm(name)] }}" data-total="{{ alltime_counts[norm(name)] }}"{% endmacro %}
+<datalist id="list-{{ instrument }}">
+  {%- for name in own %}<option value="{{ name }}" {{ tally(name) }}>{% endfor %}
+  {%- for name, plays in others %}<option value="{{ name }}" data-plays="{{ plays }}" {{ tally(name) }}>{% endfor %}
+</datalist>
+{%- endfor %}
+
+<table class="board">
+  <thead>
+    <tr>
+      <th></th><th>Song</th><th>Artist</th><th>Key</th>
+      {%- for instrument in instruments %}<th>{{ instrument }}</th>{% endfor %}
+      <th></th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {#- Played songs stay in place in the one list. The line is read once for the
+        whole board, not per row. #}
+    {%- set ln = line(session) %}
+    {%- for song in session.songs %}
+    {{ song_row(song, loop.index0, date, known, ln) }}
+    {%- endfor %}
+    <tr class="add-song">
+      <td colspan="{{ instruments|length + 6 }}">
+        <form method="post" action="{{ url_for('add_song', date=date) }}">
+          <input name="value" placeholder="Click here to add a song!" autocomplete="off">
+        </form>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+{% endblock %}

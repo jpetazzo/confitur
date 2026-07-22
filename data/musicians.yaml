@@ -1,0 +1,53 @@
+# The regulars, by instrument. Hand-edited — the app only ever reads this file.
+#
+# The `|` makes each block a plain list of lines: one musician per line, no dashes.
+# Keep the two-space indent. A musician can appear under several instruments.
+#
+# This drives two things:
+#   - autocomplete, which is per-instrument (the drums column suggests drummers)
+#   - the guest highlight, which is NOT per-instrument: anyone listed anywhere
+#     counts as known, so a bassist sitting in on guitar is not flagged.
+#
+# "X" is not a musician: it marks a slot as deliberately unfilled.
+
+drums: |
+  Art B.
+  Elvin J.
+  Max R.
+  Tony W.
+  Buddy R.
+
+bass: |
+  Victor W.
+  Ron C.
+  Charles M.
+  Jaco P.
+  Marcus M.
+
+guitar: |
+  Wes M.
+  Django R.
+  Pat M.
+  Joe P.
+  George B.
+
+keys: |
+  Chick C.
+  Bill E.
+  Herbie H.
+  Thelonious M.
+  Oscar P.
+
+vocals: |
+  Ella F.
+  Billie H.
+  Sarah V.
+  Nina S.
+  Louis A.
+
+solos: |
+  Miles D.
+  John C.
+  Charlie P.
+  Dizzy G.
+  Sonny R.

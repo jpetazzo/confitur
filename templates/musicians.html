@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<p class="hint">Fewest plays first — the top of this list is who to give a song to next.</p>
+
+<table class="musicians">
+  <thead>
+    <tr><th>Musician</th><th>Plays</th><th>Tonight</th><th>All-time</th></tr>
+  </thead>
+  <tbody>
+    {%- for row in rows %}
+    <tr>
+      <td class="{{ 'unknown' if row.guest }}">{{ row.name }}{% if row.guest %} <small>guest</small>{% endif %}</td>
+      <td class="plays">{{ row.instruments | join(', ') }}</td>
+      <td class="count">{{ row.tonight }}</td>
+      <td class="count">{{ row.alltime }}</td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>
+
+<p class="hint">
+  "Guest" means the name is not in <code>data/musicians.yaml</code> — either a genuine
+  guest, or a typo on the board.
+</p>
+
+{% endblock %}

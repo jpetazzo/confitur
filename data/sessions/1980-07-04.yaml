@@ -1,0 +1,255 @@
+date: '1980-07-04'
+songs:
+- title: Misty
+  artist: Sarah Vaughan
+  key: Eb
+  status: played
+  slots:
+    drums: [Max R.]
+    bass: [Marcus M.]
+    guitar: [Joe P.]
+    keys: [Thelonious M.]
+    vocals: [Sarah V.]
+    solos: [Sonny R., John C., Dizzy G.]
+- title: Run for Cover
+  artist: Marcus Miller
+  key: ''
+  status: played
+  slots:
+    drums: [Tony W.]
+    bass: [Marcus M.]
+    guitar: [Pat M.]
+    keys: [Oscar P.]
+    vocals: [Billie H.]
+    solos: [Dizzy G., Sonny R., Charlie P.]
+- title: Strange Fruit
+  artist: Billie Holiday
+  key: ''
+  status: played
+  slots:
+    drums: [Elvin J.]
+    bass: [Jaco P.]
+    guitar: [Django R., Wes M.]
+    keys: [Bill E.]
+    vocals: [Billie H.]
+    solos: [Miles D.]
+- title: Amazing Grace
+  artist: Victor Wooten
+  key: G
+  status: played
+  slots:
+    drums: [Tony W.]
+    bass: [Victor W.]
+    guitar: [Pat M., Joe P.]
+    keys: [Oscar P.]
+    vocals: [Nina S.]
+    solos: [Miles D., John C.]
+- title: Goodbye Pork Pie Hat
+  artist: Charles Mingus
+  key: F
+  status: played
+  slots:
+    drums: [Art B.]
+    bass: [Charles M.]
+    guitar: [Joe P.]
+    keys: [Chick C.]
+    vocals: [Ella F.]
+    solos: [Dizzy G., Charlie P.]
+- title: St. Thomas
+  artist: Sonny Rollins
+  key: C
+  status: playing
+  slots:
+    drums: [Max R.]
+    bass: [Ron C.]
+    guitar: [Wes M.]
+    keys: [Thelonious M.]
+    vocals: [Louis A.]
+    solos: [Sonny R.]
+- title: Salt Peanuts
+  artist: Dizzy Gillespie
+  key: F
+  status: open
+  slots:
+    drums: [Art B.]
+    bass: [Victor W.]
+    guitar: [Django R.]
+    keys: [Herbie H.]
+    vocals: [Billie H.]
+    solos: [Dizzy G., Charlie P., Sonny R.]
+- title: So What
+  artist: Miles Davis
+  key: D min
+  status: open
+  slots:
+    drums: [Buddy R.]
+    bass: [Charles M.]
+    guitar: [George B.]
+    keys: [Bill E.]
+    vocals: [Ella F.]
+    solos: [Miles D., Charlie P.]
+- title: Moanin'
+  artist: Art Blakey & The Jazz Messengers
+  key: F min
+  status: open
+  slots:
+    drums: [Art B.]
+    bass: []
+    guitar: []
+    keys: []
+    vocals: []
+    solos: []
+- title: Freedom Day
+  artist: Max Roach
+  key: ''
+  status: open
+  slots:
+    drums: [Max R.]
+    bass: []
+    guitar: [Wes M., George B.]
+    keys: []
+    vocals: []
+    solos: []
+- title: Nefertiti
+  artist: Miles Davis Quintet
+  key: ''
+  status: open
+  slots:
+    drums: [Tony W.]
+    bass: [Charles M.]
+    guitar: []
+    keys: []
+    vocals: [Nina S.]
+    solos: [Charlie P., Dizzy G.]
+- title: A Love Supreme
+  artist: John Coltrane
+  key: F
+  status: open
+  slots:
+    drums: [Elvin J.]
+    bass: []
+    guitar: []
+    keys: [Bill E.]
+    vocals: []
+    solos: [John C.]
+- title: The Chicken
+  artist: Jaco Pastorius
+  key: Bb
+  status: open
+  slots:
+    drums: []
+    bass: [Jaco P.]
+    guitar: []
+    keys: [Bill E.]
+    vocals: []
+    solos: []
+- title: Cantaloupe Island
+  artist: Herbie Hancock
+  key: F min
+  status: open
+  slots:
+    drums: []
+    bass: [Ron C.]
+    guitar: []
+    keys: [Herbie H.]
+    vocals: []
+    solos: []
+- title: Spain
+  artist: Chick Corea
+  key: D
+  status: open
+  slots:
+    drums: []
+    bass: []
+    guitar: []
+    keys: [Chick C.]
+    vocals: []
+    solos: []
+- title: '''Round Midnight'
+  artist: Thelonious Monk
+  key: Eb min
+  status: open
+  slots:
+    drums: []
+    bass: []
+    guitar: []
+    keys: [Thelonious M.]
+    vocals: []
+    solos: [John C., Sonny R.]
+- title: Hymn to Freedom
+  artist: Oscar Peterson
+  key: ''
+  status: open
+  slots:
+    drums: [Tony W.]
+    bass: []
+    guitar: []
+    keys: [Oscar P.]
+    vocals: []
+    solos: [Miles D.]
+- title: Four on Six
+  artist: Wes Montgomery
+  key: G min
+  status: open
+  slots:
+    drums: []
+    bass: []
+    guitar: [Wes M.]
+    keys: []
+    vocals: []
+    solos: []
+- title: Minor Swing
+  artist: Django Reinhardt
+  key: A min
+  status: open
+  slots:
+    drums: [Buddy R.]
+    bass: [Jaco P.]
+    guitar: [Django R., George B.]
+    keys: [Herbie H.]
+    vocals: [Sarah V.]
+    solos: [John C., Miles D., Charlie P.]
+- title: Bright Size Life
+  artist: Pat Metheny
+  key: D
+  status: open
+  slots:
+    drums: []
+    bass: []
+    guitar: [Pat M.]
+    keys: []
+    vocals: [Nina S.]
+    solos: []
+- title: Cherokee
+  artist: Joe Pass
+  key: Bb
+  status: open
+  slots:
+    drums: [Elvin J.]
+    bass: [Marcus M.]
+    guitar: [Joe P.]
+    keys: [Chick C.]
+    vocals: [Sarah V.]
+    solos: [Dizzy G.]
+- title: Breezin'
+  artist: George Benson
+  key: D
+  status: open
+  slots:
+    drums: []
+    bass: []
+    guitar: [George B.]
+    keys: []
+    vocals: []
+    solos: []
+- title: Feeling Good
+  artist: Nina Simone
+  key: ''
+  status: open
+  slots:
+    drums: [Buddy R.]
+    bass: []
+    guitar: []
+    keys: []
+    vocals: [Nina S.]
+    solos: []
