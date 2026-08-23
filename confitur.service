@@ -1,0 +1,12 @@
+[Unit]
+Description=Confitur - jam session manager app (port 8315)
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=5
+ExecStart=%Y/.venv/bin/flask run --host=0.0.0.0 --port=8315
+WorkingDirectory=%Y
+
+[Install]
+WantedBy=default.target
