@@ -9,7 +9,7 @@
     <tr><th>Musician</th><th>Plays</th><th>Tonight</th><th>All-time</th></tr>
   </thead>
   <tbody>
-    {%- for row in rows %}
+    {%- for row in rows if not row.guest %}
     <tr>
       <td class="{{ 'unknown' if row.guest }}">{{ row.name }}{% if row.guest %} <small>guest</small>{% endif %}</td>
       <td class="plays">{{ row.instruments | join(', ') }}</td>
