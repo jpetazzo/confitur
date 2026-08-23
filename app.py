@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data", "sessions")
 MUSICIANS = os.path.join(HERE, "data", "musicians.yaml")
 
-INSTRUMENTS = ["drums", "bass", "guitar", "keys", "vocals", "solos"]
+INSTRUMENTS = ["vocals", "solos", "keys", "guitar", "bass", "drums"]
 FIELDS = ["title", "artist", "key"]
 CELL_ORDER = FIELDS + INSTRUMENTS  # the order ENTER walks along a row
 PLACEHOLDER = "x"  # a slot holding "X" is deliberately unfilled: nobody needed here
